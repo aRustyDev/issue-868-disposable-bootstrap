@@ -27,7 +27,7 @@ jobs:
           import urllib.request
 
           # Substitute once before review; this endpoint is part of the reviewed bytes.
-          endpoint = 'https://issue-868-preflight.invalid/preflight'
+          endpoint = 'https://issue868-bootstrap.sow.foo/preflight'
           parsed = urllib.parse.urlsplit(endpoint)
           if (parsed.scheme != 'https' or not parsed.hostname or parsed.username
                   or parsed.password or parsed.path != '/preflight'
