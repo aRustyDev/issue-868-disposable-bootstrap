@@ -1,0 +1,15 @@
+name: Issue 868 unrelated workflow denial
+on: workflow_dispatch
+permissions: {}
+
+jobs:
+  request_release:
+    name: Unrelated canary
+    if: github.repository_id == '1483001534' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: release
+    steps:
+      - name: Report unexpected environment admission
+        run: |
+          echo "::error::The unrelated workflow received a runner."
+          exit 1
